@@ -1,0 +1,76 @@
+<?php
+
+use App\Http\Controllers\AboutController;
+use App\Models\About;
+use App\Models\Home;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    $homes = Home::orderBy('id', 'DESC')->limit(2)->get();
+    return view('compro.index', compact('homes'));
+})->name('home.index');
+
+Route::get('about', function () {
+    $about = About::orderBy('id', 'DESC')->first();
+    return view('compro.about', compact('about'));
+})->name('about.index');
+
+Route::get('courses', function () {
+    return view('compro.courses');
+})->name('courses.index');
+
+Route::get('testimonial', function () {
+    return view('compro.testimonial');
+})->name('testimonial.index');
+
+Route::get('team', function () {
+    return view('compro.team');
+})->name('team.index');
+
+Route::get('404', function () {
+    return view('compro.404');
+})->name('404.index');
+
+Route::get('contact', function () {
+    return view('compro.contact');
+})->name('contact.index');
+
+Route::get('login', function () {
+    return view('admin.login');
+})->name('login.index');
+
+Route::get('dashboard', function () {
+    return view('admin.app');
+});
+
+Route::get('homeadmin', [App\Http\Controllers\HomeController::class, 'index'])->name('homeadmin.index');
+
+Route::get('homeadmin/create', [App\Http\Controllers\HomeController::class, 'create'])->name('homeadmin.create');
+
+Route::post('homeadmin/store', [App\Http\Controllers\HomeController::class, 'store'])->name('homeadmin.store');
+
+Route::get('homeadmin/edit/{id}', [App\Http\Controllers\HomeController::class, 'edit'])->name('homeadmin.edit');
+
+Route::put('homeadmin/update/{id}', [App\Http\Controllers\HomeController::class, 'update'])->name('homeadmin.update');
+
+Route::delete('homeadmin/destroy/{id}', [App\Http\Controllers\HomeController::class, 'destroy'])->name('homeadmin.destroy');
+
+Route::resource('aboutadmin', App\Http\Controllers\AboutController::class);
+
+Route::post('aboutadmin/store', [App\Http\Controllers\AboutController::class, 'store'])->name('aboutadmin.store');
+
+Route::put('aboutadmin/edit/{id}', [App\Http\Controllers\AboutController::class, 'edit'])->name('aboutadmin.edit');
+
+Route::put('aboutadmin/update/{id}', [App\Http\Controllers\AboutController::class, 'update'])->name('aboutadmin.update');
+
+Route::delete('aboutadmin/destroy/{id}', [App\Http\Controllers\AboutController::class, 'destroy'])->name('aboutadmin.destroy');
+
+Route::resource('instructoradmin', App\Http\Controllers\InstructorController::class);
+
+Route::post('instructoradmin/store', [App\Http\Controllers\InstructorController::class, 'store'])->name('instructoradmin.store');
+
+Route::put('instructoradmin/edit/{id}', [App\Http\Controllers\InstructorController::class, 'edit'])->name('instructoradmin.edit');
+
+Route::post('instructoradmin/update/{id}', [App\Http\Controllers\InstructorController::class, 'update'])->name('instructoradmin.update');
+
+Route::delete('instructoradmin/destroy/{id}', [App\Http\Controllers\InstructorController::class, 'destroy'])->name('instructoradmin.destroy');
