@@ -1,9 +1,10 @@
 <?php
 
-use App\Http\Controllers\AboutController;
-use App\Models\About;
 use App\Models\Home;
+use App\Models\About;
+use App\Models\Instructor;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AboutController;
 
 Route::get('/', function () {
     $homes = Home::orderBy('id', 'DESC')->limit(2)->get();
@@ -12,7 +13,8 @@ Route::get('/', function () {
 
 Route::get('about', function () {
     $about = About::orderBy('id', 'DESC')->first();
-    return view('compro.about', compact('about'));
+    $instructor = Instructor::orderBy('id', 'DESC')->limit(4)->get();
+    return view('compro.about', compact('about', 'instructor'));
 })->name('about.index');
 
 Route::get('courses', function () {
@@ -71,6 +73,6 @@ Route::post('instructoradmin/store', [App\Http\Controllers\InstructorController:
 
 Route::put('instructoradmin/edit/{id}', [App\Http\Controllers\InstructorController::class, 'edit'])->name('instructoradmin.edit');
 
-Route::post('instructoradmin/update/{id}', [App\Http\Controllers\InstructorController::class, 'update'])->name('instructoradmin.update');
+Route::put('instructoradmin/update/{id}', [App\Http\Controllers\InstructorController::class, 'update'])->name('instructoradmin.update');
 
 Route::delete('instructoradmin/destroy/{id}', [App\Http\Controllers\InstructorController::class, 'destroy'])->name('instructoradmin.destroy');

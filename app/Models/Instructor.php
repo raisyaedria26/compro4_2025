@@ -10,11 +10,13 @@ class Instructor extends Model
 
         'photo',
         'sosmed',
+        'sosmed_urls',
         'name',
         'major',
     ];
 
     protected $casts = [
-        'sosmed' => 'array'
+        'sosmed' => 'array',
+        'sosmed_urls' => 'array',
     ];
 }

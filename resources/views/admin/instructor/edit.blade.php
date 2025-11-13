@@ -18,7 +18,11 @@
     </div>
     <div class="mb-2">
         <label class="form-label">sosmed</label>
-        <input type="text" class="form-control" name="sosmed" value="{{ $instructor->sosmed }}">
+        <input type="text" class="form-control" name="sosmed" data-role="tagsinput" value="{{ implode(',', $instructor->sosmed) }}">
+    </div>
+    <div class="mb-2">
+        <label for="" class="form-label">Sosmed Urls</label>
+                <input type="text" class="form-control" data-role="tagsinput" name="sosmed_urls" placeholder="Input url here">
     </div>
     <div class="mb-2">
         <label class="form-label">name</label>

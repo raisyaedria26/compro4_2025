@@ -17,6 +17,10 @@
                 <input type="text" class="form-control" data-role="tagsinput" name="sosmed" placeholder="Input Sosmed here">
     </div>
     <div class="mb-2">
+        <label for="" class="form-label">Sosmed Urls</label>
+                <input type="text" class="form-control" data-role="tagsinput" name="sosmed_urls" placeholder="Input url here">
+    </div>
+    <div class="mb-2">
         <label class="form-label">Name</label>
         <input type="text" class="form-control" name="name">
     </div>

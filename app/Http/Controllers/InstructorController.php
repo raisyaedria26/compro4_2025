@@ -34,7 +34,8 @@ class InstructorController extends Controller
         try {
             $validasi = $request->validate([
                 'photo' => 'required|image|mimes:png,jpg,jpeg|max:2048',
-                'sosmed' => 'nullable|string',
+                'sosmed' => 'required|string',
+                'sosmed_urls' => 'required|string',
                 'name' => 'required|string',
                 'major' => 'required|string',
             ]);
@@ -51,6 +52,12 @@ class InstructorController extends Controller
                 $sosmed = array_map('trim', explode(',', $request->sosmed));
             }
             $validasi['sosmed'] = $sosmed;
+
+            $sosmed_urls = [];
+            if ($request->sosmed_urls) {
+                $sosmed_urls = array_map('trim', explode(',', $request->sosmed_urls));
+            }
+            $validasi['sosmed_urls'] = $sosmed_urls;
 
             //INSERT INTO about () VALUES ()
             \App\Models\Instructor::create($validasi);
@@ -79,6 +86,7 @@ class InstructorController extends Controller
 
     /**
      * Update the specified resource in storage.
+     * 
      */
     public function update(Request $request, string $id)
     {
@@ -87,6 +95,7 @@ class InstructorController extends Controller
             $validasi = $request->validate([
                 'photo' => 'nullable|image|mimes:png,jpg,jpeg|max:2048',
                 'sosmed' => 'required|string',
+                'sosmed_urls' => 'nullable|string',
                 'name' => 'required|string',
                 'major' => 'required|string'
             ]);
@@ -110,7 +119,14 @@ class InstructorController extends Controller
             if ($request->sosmed) {
                 $sosmed = array_map('trim', explode(',', $request->sosmed));
             }
-            $validasi['features'] = $sosmed;
+            $validasi['sosmed'] = $sosmed;
+
+            $sosmed_urls = [];
+            if ($request->sosmed_urls) {
+                $sosmed_urls = array_map('trim', explode(',', $request->sosmed_urls));
+            }
+            $validasi['sosmed_urls'] = $sosmed_urls;
+
             $instructor->update($validasi);
             return redirect()->route('instructoradmin.index');
         } catch (\Exception $th) {
