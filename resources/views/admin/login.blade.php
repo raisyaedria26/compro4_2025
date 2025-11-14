@@ -20,6 +20,7 @@
   data-assets-path="../assets/"
   data-template="vertical-menu-template-free"
 >
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
   <head>
     <meta charset="utf-8" />
     <meta
@@ -147,8 +148,16 @@
                   </div>
                 </div>
                 <div class="mb-3">
-                  <button class="btn btn-primary d-grid w-100" type="submit">Sign in</button> 
+                  <button class="btn btn-primary d-grid w-100" type="submit">Sign in</button>
                 </div>
+                <div class="mb-3 text-center">
+                    <span>or</span>
+                </div>
+                <div class="mb-3">
+                    <a href="{{ route ('google-auth') }}" class="btn btn-dark w-100">Continue with Google <i class="bi bi-google me-2"></i><i class="fa-brands fa-google ms-2"></i></a>
+                    {{-- <button class="btn btn-primary d-grid w-100" type="submit">Continue with Google<i class="fa-brands fa-google ms-2"></i> </button> --}}
+
+                  </div>
               </form>
 
               <p class="text-center">

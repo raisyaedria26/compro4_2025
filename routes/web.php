@@ -5,6 +5,7 @@ use App\Models\About;
 use App\Models\Instructor;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\GoogleAuthController;
 
 Route::get('/', function () {
     $homes = Home::orderBy('id', 'DESC')->limit(2)->get();
@@ -76,3 +77,19 @@ Route::put('instructoradmin/edit/{id}', [App\Http\Controllers\InstructorControll
 Route::put('instructoradmin/update/{id}', [App\Http\Controllers\InstructorController::class, 'update'])->name('instructoradmin.update');
 
 Route::delete('instructoradmin/destroy/{id}', [App\Http\Controllers\InstructorController::class, 'destroy'])->name('instructoradmin.destroy');
+
+//contact start
+Route::post('contact/store', [App\Http\Controllers\ContactController::class, 'store'])->name('contact.store');
+
+Route::get('contactadmin/index', [App\Http\Controllers\ContactController::class, 'index'])->name('contactadmin.index');
+
+Route::post('contactadmin/reply/{id}', [App\Http\Controllers\ContactController::class, 'reply'])->name('contactadmin.reply');
+
+Route::delete('contactadmin/{id}', [App\Http\Controllers\ContactController::class, 'destroy'])->name('contactadmin.destroy');
+//contact end
+
+Route::get('auth/google', [GoogleAuthController::class, 'redirect'])->name('google-auth');
+
+Route::get('auth/google/call-back', [GoogleAuthController::class, 'callbackGoogle']);
+
+Route::get('/logout', [GoogleAuthController::class, 'logout'])->name('logout');

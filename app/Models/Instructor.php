@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 class Instructor extends Model
 {
     protected $fillable = [
-
         'photo',
         'sosmed',
         'sosmed_urls',

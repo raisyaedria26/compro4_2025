@@ -74,7 +74,7 @@
             <ul class="menu-sub">
                 <li class="menu-item">
                     <a href="{{ route ('homeadmin.index') }}" class="menu-link">
-                        <div data-i18n="Without menu">Home menu</div>
+                        <div data-i18n="Without menu">Home</div>
                     </a>
                 </li>
                 <li class="menu-item">
@@ -88,8 +88,8 @@
                     </a>
                 </li>
                 <li class="menu-item">
-                    <a href="layouts-fluid.html" class="menu-link">
-                        <div data-i18n="Fluid">Fluid</div>
+                    <a href="{{ route ('contactadmin.index') }}" class="menu-link">
+                        <div data-i18n="Fluid">Contact</div>
                     </a>
                 </li>
                 <li class="menu-item">
